@@ -21,3 +21,9 @@ def test_predict_setosa():
 def test_predict_champ_manquant():
     r = client.post("/predict", json={"sepal_length": 5.1})
     assert r.status_code == 422
+
+
+def test_version():
+    r = client.get("/version")
+    assert r.status_code == 200
+    assert r.json() == {"version": "1.4.2"}
