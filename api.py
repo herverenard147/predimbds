@@ -6,7 +6,9 @@ from pydantic import BaseModel
 
 from train import MODEL_PATH
 
-app = FastAPI(title="PrediMBDS")
+VERSION = "1.4.2"
+
+app = FastAPI(title="PrediMBDS", version=VERSION)
 
 
 class Features(BaseModel):
@@ -24,6 +26,11 @@ def load_model() -> dict:
 @app.get("/health")
 def health() -> dict:
     return {"status": "ok"}
+
+
+@app.get("/version")
+def version() -> dict:
+    return {"version": VERSION}
 
 
 @app.post("/predict")
